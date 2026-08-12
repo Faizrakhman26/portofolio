@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Theme Variables ===== */
+
+/* Light Theme (default) */
+:root {
+  --navy-900: 255 255 255;    /* main bg — white */
+  --navy-800: 241 245 249;    /* cards, section alt — slate-100 */
+  --navy-700: 226 232 240;    /* borders, accents — slate-200 */
+  --accent: 13 148 136;       /* teal-600 */
+  --slate-100: 15 23 42;      /* headings — darkest */
+  --slate-200: 30 41 59;      /* subheadings */
+  --slate-300: 51 65 85;      /* body text */
+  --slate-400: 100 116 139;   /* muted text */
+  --slate-500: 148 163 184;   /* very muted */
+  --overlay: 0 0 0;           /* borders — black at low opacity */
+}
+
+/* Dark Theme */
+.dark {
+  --navy-900: 10 25 47;       /* main bg — deep navy */
+  --navy-800: 17 34 64;       /* cards, section alt */
+  --navy-700: 29 52 97;       /* borders, accents */
+  --accent: 100 255 218;      /* teal-green glow */
+  --slate-100: 226 232 240;   /* headings — lightest */
+  --slate-200: 204 214 246;   /* subheadings */
+  --slate-300: 168 178 209;   /* body text */
+  --slate-400: 136 146 176;   /* muted text */
+  --slate-500: 107 127 163;   /* very muted */
+  --overlay: 255 255 255;     /* borders — white at low opacity */
+}
+
+/* ===== Base ===== */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-navy-900 text-slate-300 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+    color: rgb(var(--accent));
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--navy-900));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--navy-700));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.4);
+  }
+}
+
+/* ===== Utilities ===== */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--accent)),
+      rgb(var(--accent) / 0.65)
+    );
+  }
+
+  .glass {
+    @apply backdrop-blur-lg rounded-2xl;
+    background-color: rgb(var(--navy-800) / 0.5);
+    border: 1px solid rgb(var(--overlay) / 0.06);
+    box-shadow: 0 4px 24px rgb(var(--overlay) / 0.04);
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 px-6;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-slate-100 mb-2;
+  }
+
+  .section-number {
+    @apply font-mono text-accent text-sm md:text-base;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1;
+    &:hover {
+      box-shadow: 0 8px 30px rgb(var(--accent) / 0.06);
+    }
+  }
+}
+
+/* ===== Dot Grid Background ===== */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--accent) / 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+}
